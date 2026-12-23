@@ -174,7 +174,7 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.92);bac
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:1020px){.product-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
-@media(max-width:380px){.product-grid{grid-template-columns:1fr}}
+@media(max-width:340px){.product-grid{grid-template-columns:1fr}}
 .product{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
 .product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .p-visual{height:150px;display:grid;place-items:center;position:relative;color:var(--emerald)}
@@ -200,6 +200,37 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.92);bac
 .add-btn svg{width:17px;height:17px}
 .add-btn.added{background:var(--gold);color:#1E1503}
 .empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:1.5px dashed var(--line-2);border-radius:var(--radius);color:var(--muted)}
+/* Mobile: categories + featured products, compact & even */
+@media(max-width:640px){
+  .cat-grid{gap:12px}
+  .cat-card{padding:16px 14px;border-radius:18px;display:flex;flex-direction:column}
+  .cat-ic{width:44px;height:44px;border-radius:14px;margin-bottom:11px}
+  .cat-ic svg{width:22px;height:22px}
+  .cat-card h3{font-size:1.02rem;line-height:1.22}
+  .cat-card p{font-size:.79rem;line-height:1.45;flex:1}
+  .cat-card .go{margin-top:10px;font-size:.78rem}
+  .shop-tools{flex-direction:column;align-items:stretch;gap:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:9px 14px;min-height:40px;font-size:.85rem}
+  .sort-box{justify-content:space-between}
+  .sort-box select{flex:1;min-height:44px}
+  .product{border-radius:18px}
+  .p-visual{height:102px}
+  .p-visual svg{width:40px;height:40px}
+  .off-badge{top:8px;left:8px;font-size:.64rem;padding:3px 7px}
+  .rx-badge{top:8px;right:8px;font-size:.6rem;padding:3px 7px}
+  .p-body{padding:13px 12px 14px;gap:4px}
+  .p-cat{font-size:.58rem;letter-spacing:.1em}
+  .p-body h3{font-size:.99rem;line-height:1.25}
+  .p-desc{font-size:.77rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .p-rating{font-size:.73rem}
+  .p-price{gap:6px;margin-top:4px}
+  .p-price .now{font-size:1.04rem}
+  .p-price .was{font-size:.79rem}
+  .p-price .save{font-size:.71rem}
+  .add-btn{margin-top:9px;min-height:42px;font-size:.87rem}
+}
 .empty .serif{font-size:1.7rem;color:var(--emerald);display:block;margin-bottom:8px}
 
 /* ---------- Prescription ---------- */
