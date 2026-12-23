@@ -286,6 +286,17 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.92);bac
 .avatar{width:44px;height:44px;border-radius:50%;background:var(--emerald);color:var(--gold-soft);display:grid;place-items:center;font-weight:800;font-size:.9rem}
 .testi figcaption b{display:block;font-size:.93rem}
 .testi figcaption small{color:var(--muted)}
+.testi-dots{display:none}
+/* Mobile: customer stories slide in from the side (swipe + auto-slide) */
+@media(max-width:640px){
+  .testi-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px;padding:4px 16px 10px}
+  .testi-grid::-webkit-scrollbar{display:none}
+  .testi{flex:0 0 86%;scroll-snap-align:center;padding:22px}
+  .testi blockquote{font-size:1.16rem}
+  .testi-dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
+  .testi-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:var(--line-2);transition:width .25s ease,background .25s ease}
+  .testi-dots button.active{width:24px;background:var(--gold)}
+}
 
 /* ---------- FAQ ---------- */
 .faq-wrap{max-width:820px;margin-inline:auto}
@@ -626,7 +637,7 @@ footer a:hover{color:var(--gold-soft)}
         </div>
         <p>Sample reviews shown for this demo layout.</p>
       </div>
-      <div class="testi-grid">
+      <div class="testi-grid" id="testiGrid">
         <figure class="testi">
           <span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
           <blockquote>“My father's monthly medicines arrive on time, every time. The pharmacist even calls to remind us before the strip finishes.”</blockquote>
@@ -643,6 +654,7 @@ footer a:hover{color:var(--gold-soft)}
           <figcaption><span class="avatar">AV</span><span><b>Anita Verma</b><small>Lab test at home</small></span></figcaption>
         </figure>
       </div>
+      <div class="testi-dots" id="testiDots" aria-label="Customer stories navigation"></div>
     </div>
   </section>
 
@@ -1079,6 +1091,49 @@ footer a:hover{color:var(--gold-soft)}
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+
+  /* ---------- Customer stories slider (mobile) ---------- */
+  var testiGrid = $("testiGrid"), testiDots = $("testiDots");
+  if(testiGrid && testiDots){
+    var slides = testiGrid.children.length, testiIdx = 0, testiTimer = null;
+    for(var d = 0; d < slides; d++){
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Story " + (d + 1));
+      (function(i){ dot.addEventListener("click", function(){ goStory(i); restartStories(); }); })(d);
+      testiDots.appendChild(dot);
+    }
+    function paintDots(){
+      for(var i = 0; i < testiDots.children.length; i++)
+        testiDots.children[i].classList.toggle("active", i === testiIdx);
+    }
+    function goStory(i){
+      testiIdx = (i + slides) % slides;
+      var card = testiGrid.children[testiIdx];
+      testiGrid.scrollTo({ left: card.offsetLeft - (testiGrid.clientWidth - card.clientWidth) / 2, behavior: "smooth" });
+      paintDots();
+    }
+    function restartStories(){
+      clearInterval(testiTimer);
+      if(window.matchMedia("(max-width:640px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        testiTimer = setInterval(function(){ goStory(testiIdx + 1); }, 4000);
+    }
+    var scrollTick;
+    testiGrid.addEventListener("scroll", function(){
+      clearTimeout(scrollTick);
+      scrollTick = setTimeout(function(){
+        var mid = testiGrid.scrollLeft + testiGrid.clientWidth / 2, best = 0, dist = 1e9;
+        for(var i = 0; i < slides; i++){
+          var c = testiGrid.children[i], dd = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
+          if(dd < dist){ dist = dd; best = i; }
+        }
+        testiIdx = best; paintDots();
+      }, 80);
+    }, { passive: true });
+    testiGrid.addEventListener("touchstart", restartStories, { passive: true });
+    window.addEventListener("resize", restartStories);
+    paintDots(); restartStories();
   }
 
   renderChips();
