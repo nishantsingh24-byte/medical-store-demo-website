@@ -213,12 +213,12 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.92);bac
   .cat-card h3{font-size:1.02rem;line-height:1.22}
   .cat-card p{font-size:.79rem;line-height:1.45;flex:1}
   .cat-card .go{margin-top:10px;font-size:.78rem}
-  .shop-tools{flex-direction:column;align-items:stretch;gap:12px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shop-tools{flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+  .chips{flex:none;width:100%;max-width:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;padding:9px 14px;min-height:40px;font-size:.85rem}
-  .sort-box{justify-content:space-between}
-  .sort-box select{flex:1;min-height:44px}
+  .sort-box{justify-content:space-between;width:100%;min-width:0}
+  .sort-box select{flex:1;min-width:0;min-height:44px}
   .product{border-radius:17px}
   .p-visual{height:86px}
   .p-visual svg{width:34px;height:34px}
